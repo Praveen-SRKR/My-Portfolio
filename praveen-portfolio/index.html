@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen Kumar Dunna &mdash; Java Full-Stack Developer</title>
+<meta name="description" content="Praveen Kumar Dunna &mdash; Java Full-Stack Developer building scalable Spring Boot microservices and AI-powered products.">
+<meta name="theme-color" content="#F7F5F1">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Praveen Kumar Dunna &mdash; Java Full-Stack Developer">
+<meta property="og:description" content="Scalable Spring Boot microservices and AI-powered products.">
+<meta property="og:image" content="assets/hero.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ==================== SVG FILTER DEFS (watercolor bleed) ==================== -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wc-bleed" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.014" numOctaves="3" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="10"/>
+    </filter>
+    <filter id="wc-bleed-soft" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.017" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="7"/>
+    </filter>
+    <!-- Watercolor clip for the portrait -->
+    <clipPath id="wc-portrait" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.02 C0.75,0.02 0.98,0.16 0.98,0.44 C0.98,0.72 0.83,0.98 0.52,0.98 C0.22,0.98 0.02,0.78 0.02,0.5 C0.02,0.2 0.24,0.02 0.5,0.02 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- ==================== LOADER ==================== -->
+<div class="loader" id="loader">
+  <div class="loader__wash" aria-hidden="true">
+    <span class="wash wash--1"></span>
+    <span class="wash wash--2"></span>
+    <span class="wash wash--3"></span>
+  </div>
+
+  <div class="loader__inner">
+    <div class="loader__eyebrow mono">PORTFOLIO&nbsp;/&nbsp;2026</div>
+    <div class="loader__name">
+      <span class="mask"><i>PRAVEEN</i></span>
+      <span class="mask"><i>KUMAR<b>.</b></i></span>
+    </div>
+    <div class="loader__meta">
+      <span class="mono loader__role" id="loaderRole">initialising</span>
+      <span class="mono loader__count"><em id="loaderCount">0</em>%</span>
+    </div>
+    <div class="loader__track"><span class="loader__bar" id="loaderBar"></span></div>
+  </div>
+
+  <div class="loader__curtain" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ==================== AMBIENT LAYERS ==================== -->
+<div class="wc-field" aria-hidden="true">
+  <span class="bloom bloom--crimson" data-speed="-0.12"></span>
+  <span class="bloom bloom--rose"    data-speed="0.16"></span>
+  <span class="bloom bloom--teal"    data-speed="-0.2"></span>
+  <span class="bloom bloom--indigo"  data-speed="0.1"></span>
+  <span class="bloom bloom--amber"   data-speed="-0.08"></span>
+</div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ==================== CURSOR ==================== -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label mono">VIEW</span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<!-- ==================== SCROLL PROGRESS ==================== -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo" data-cursor="link">
+    <span class="nav__logo-mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V6h10a7 7 0 0 1 0 14H6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="nav__logo-txt">PRAVEEN<b>.</b></span>
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
+    <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+    <a href="#about"    data-n="01" data-cursor="link"><span>About</span></a>
+    <a href="#skills"   data-n="02" data-cursor="link"><span>Skills</span></a>
+    <a href="#work"     data-n="03" data-cursor="link"><span>Work</span></a>
+    <a href="#approach" data-n="04" data-cursor="link"><span>Approach</span></a>
+    <a href="#contact"  data-n="05" data-cursor="link"><span>Contact</span></a>
+  </nav>
+
+  <div class="nav__end">
+    <a href="assets/resume.pdf" download="Praveen-Kumar-Dunna-Resume.pdf" class="nav__cta magnetic" data-cursor="link">
+      <span class="nav__cta-in">R&eacute;sum&eacute; <i>&darr;</i></span>
+    </a>
+    <button class="nav__burger" id="navBurger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__sheet">
+    <a href="#about"    data-n="01">About</a>
+    <a href="#skills"   data-n="02">Skills</a>
+    <a href="#work"     data-n="03">Work</a>
+    <a href="#approach" data-n="04">Approach</a>
+    <a href="#contact"  data-n="05">Contact</a>
+    <div class="drawer__foot mono">
+      <a href="mailto:bunnypraveen70@gmail.com">bunnypraveen70@gmail.com</a>
+      <a href="tel:+916281796886">+91 62817 96886</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="home">
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__copy">
+    <div class="eyebrow" data-reveal="fade">
+      <span class="eyebrow__pulse"></span>
+      <span class="mono">Java Full-Stack Developer</span>
+    </div>
+
+    <h1 class="hero__title" data-split="chars">
+      <span class="line"><em class="cap">P</em>raveen</span>
+      <span class="line">Kumar<em class="dot">.</em></span>
+    </h1>
+
+    <div class="hero__rotator" data-reveal="fade" data-delay="0.35">
+      <span class="mono hero__rotator-pre">I build</span>
+      <span class="rotator" id="rotator" aria-live="polite">
+        <b class="rotator__item is-active">Spring&nbsp;Boot microservices</b>
+        <b class="rotator__item">AI-powered products</b>
+        <b class="rotator__item">React interfaces</b>
+      </span>
+    </div>
+
+    <p class="hero__sub" data-reveal="lines" data-delay="0.45">
+      Computer Science engineer turning complex problems into clean, scalable software &mdash;
+      from real-time multilingual AI systems to production-grade microservice platforms.
+    </p>
+
+    <div class="hero__cta" data-reveal="fade" data-delay="0.6">
+      <a href="#work" class="btn btn--primary magnetic" data-cursor="link">
+        <span class="btn__label">Explore my work</span>
+        <span class="btn__icon">&rarr;</span>
+        <span class="btn__wash" aria-hidden="true"></span>
+      </a>
+      <a href="assets/resume.pdf" download="Praveen-Kumar-Dunna-Resume.pdf" class="btn btn--ghost magnetic" data-cursor="link">
+        <span class="btn__label">Download r&eacute;sum&eacute;</span>
+        <span class="btn__icon">&darr;</span>
+      </a>
+    </div>
+
+    <div class="hero__rail" data-reveal="fade" data-delay="0.75">
+      <span class="mono hero__rail-lbl">Find me</span>
+      <a href="https://github.com/Praveen-SRKR" target="_blank" rel="noopener" data-cursor="link"><span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/praveen-kumar-dunna-8b3169321/" target="_blank" rel="noopener" data-cursor="link"><span>LinkedIn</span></a>
+      <a href="mailto:bunnypraveen70@gmail.com" data-cursor="link"><span>Email</span></a>
+    </div>
+  </div>
+
+  <!-- 3D stage -->
+  <div class="hero__stage" id="heroStage">
+    <div class="stage__orbit" aria-hidden="true">
+      <span class="orbit-ring orbit-ring--1"></span>
+      <span class="orbit-ring orbit-ring--2"></span>
+      <span class="orbit-chip mono" style="--a:0deg">Java</span>
+      <span class="orbit-chip mono" style="--a:72deg">Spring</span>
+      <span class="orbit-chip mono" style="--a:144deg">React</span>
+      <span class="orbit-chip mono" style="--a:216deg">Docker</span>
+      <span class="orbit-chip mono" style="--a:288deg">AWS</span>
+    </div>
+
+    <div class="card3d" id="heroCard">
+      <div class="card3d__inner">
+        <div class="card3d__glow" aria-hidden="true"></div>
+        <div class="card3d__bar">
+          <span class="wdot wdot--r"></span><span class="wdot wdot--y"></span><span class="wdot wdot--g"></span>
+          <span class="mono card3d__tab">Praveen.java</span>
+        </div>
+        <div class="card3d__media">
+          <img src="assets/hero.jpg" alt="Portrait of Praveen Kumar Dunna" loading="eager" decoding="async">
+          <span class="scanline" aria-hidden="true"></span>
+          <span class="card3d__tint" aria-hidden="true"></span>
+        </div>
+        <div class="card3d__foot">
+          <span class="status"><i></i> Available for opportunities</span>
+          <span class="mono card3d__loc">IND &middot; Remote</span>
+        </div>
+        <div class="card3d__shine" aria-hidden="true"></div>
+      </div>
+
+      <div class="float-badge float-badge--a" data-depth="55">
+        <b class="mono">9.54</b><span class="mono">CGPA</span>
+      </div>
+      <div class="float-badge float-badge--b" data-depth="80">
+        <b class="mono">B.Tech</b><span class="mono">CSE</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="hero__scroll mono" data-cursor="link" aria-label="Scroll to about">
+    <span>Scroll</span>
+    <span class="hero__scroll-line"><i></i></span>
+  </a>
+</section>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee-stack" aria-hidden="true">
+  <div class="marquee marquee--dark">
+    <div class="marquee__row" data-marquee="1" data-dir="1"></div>
+  </div>
+  <div class="marquee marquee--crimson">
+    <div class="marquee__row" data-marquee="2" data-dir="-1"></div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="section" id="about">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-head__num mono" data-reveal="fade">01 / About</span>
+      <h2 class="s-title" data-split="words">Behind the <em>code</em></h2>
+      <span class="s-rule" data-reveal="rule"></span>
+    </div>
+
+    <div class="about">
+      <div class="about__panel" data-reveal="up">
+        <div class="panel">
+          <div class="panel__ridge" aria-hidden="true"></div>
+          <h3 class="panel__title">Hi, I'm Praveen.</h3>
+          <div class="panel__body">
+            <p><span class="ln mono">01</span>A Computer Science Engineering graduate and <b>Java Full-Stack Developer</b>, focused on building intelligent applications that pair scalable software with practical AI.</p>
+            <p><span class="ln mono">02</span>From real-time multilingual AI systems to modern full-stack platforms, I enjoy turning messy problems into clean, efficient, user-friendly experiences.</p>
+            <p><span class="ln mono">03</span>Currently deepening my craft across <b class="hl">Java, Spring Boot, React.js, Microservices, Docker &amp; AWS</b> with MongoDB and MySQL.</p>
+          </div>
+
+          <div class="panel__stack">
+            <span class="mono panel__stack-lbl">// primary_tech_stack</span>
+            <div class="chips">
+              <span class="chip" data-cursor="soft">Java</span>
+              <span class="chip" data-cursor="soft">Spring Boot</span>
+              <span class="chip" data-cursor="soft">React.js</span>
+              <span class="chip" data-cursor="soft">JavaScript</span>
+              <span class="chip" data-cursor="soft">Python</span>
+              <span class="chip" data-cursor="soft">Node.js</span>
+              <span class="chip" data-cursor="soft">MongoDB</span>
+              <span class="chip" data-cursor="soft">SQL</span>
+              <span class="chip" data-cursor="soft">Microservices</span>
+              <span class="chip" data-cursor="soft">Docker</span>
+              <span class="chip" data-cursor="soft">AWS</span>
+              <span class="chip" data-cursor="soft">AI / ML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="about__portrait" data-reveal="up" data-delay="0.15">
+        <div class="portrait" data-speed="0.06">
+          <span class="portrait__wash" aria-hidden="true"></span>
+          <div class="portrait__frame">
+            <img src="assets/about.jpg" alt="Praveen Kumar Dunna" loading="lazy" decoding="async">
+          </div>
+          <span class="portrait__ring" aria-hidden="true"></span>
+        </div>
+        <div class="portrait__note">
+          <span class="mono">B.Tech CSE</span>
+          <b>CGPA 9.54 / 10</b>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats" data-reveal="stagger">
+      <div class="stat">
+        <b class="stat__num" data-count="6" data-suffix="+">0</b>
+        <span class="mono stat__lbl">Projects shipped</span>
+      </div>
+      <div class="stat">
+        <b class="stat__num" data-count="9.54" data-decimals="2">0</b>
+        <span class="mono stat__lbl">B.Tech CGPA</span>
+      </div>
+      <div class="stat">
+        <b class="stat__num" data-count="12" data-suffix="+">0</b>
+        <span class="mono stat__lbl">Technologies</span>
+      </div>
+      <div class="stat">
+        <b class="stat__num" data-count="95" data-suffix="%">0</b>
+        <span class="mono stat__lbl">Peak model accuracy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS ==================== -->
+<section class="section section--tint" id="skills">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-head__num mono" data-reveal="fade">02 / Arsenal</span>
+      <h2 class="s-title" data-split="words">Technical <em>skills</em></h2>
+      <span class="s-rule" data-reveal="rule"></span>
+    </div>
+
+    <div class="skills">
+      <div class="skills__list" data-reveal="stagger">
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">01</span>
+          <div class="srow__id"><h3>Java</h3><span class="mono">Languages</span></div>
+          <div class="srow__meter"><span style="--lvl:94%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow srow--hot" data-cursor="soft">
+          <span class="srow__i mono">02</span>
+          <div class="srow__id"><h3>Spring Boot</h3><span class="mono">Backend</span></div>
+          <div class="srow__meter"><span style="--lvl:92%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">03</span>
+          <div class="srow__id"><h3>React.js</h3><span class="mono">Frontend</span></div>
+          <div class="srow__meter"><span style="--lvl:88%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">04</span>
+          <div class="srow__id"><h3>REST APIs &amp; Microservices</h3><span class="mono">Architecture</span></div>
+          <div class="srow__meter"><span style="--lvl:90%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">05</span>
+          <div class="srow__id"><h3>JavaScript &middot; HTML &middot; CSS</h3><span class="mono">Frontend</span></div>
+          <div class="srow__meter"><span style="--lvl:89%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">06</span>
+          <div class="srow__id"><h3>MySQL &amp; MongoDB</h3><span class="mono">Databases</span></div>
+          <div class="srow__meter"><span style="--lvl:82%"></span></div>
+          <span class="srow__lvl mono">Proficient</span>
+        </article>
+        <article class="srow srow--hot" data-cursor="soft">
+          <span class="srow__i mono">07</span>
+          <div class="srow__id"><h3>Git &amp; GitHub</h3><span class="mono">Tooling</span></div>
+          <div class="srow__meter"><span style="--lvl:91%"></span></div>
+          <span class="srow__lvl mono">Advanced</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">08</span>
+          <div class="srow__id"><h3>Docker &amp; AWS</h3><span class="mono">DevOps / Cloud</span></div>
+          <div class="srow__meter"><span style="--lvl:78%"></span></div>
+          <span class="srow__lvl mono">Proficient</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">09</span>
+          <div class="srow__id"><h3>Python &amp; AI / ML</h3><span class="mono">Languages</span></div>
+          <div class="srow__meter"><span style="--lvl:80%"></span></div>
+          <span class="srow__lvl mono">Proficient</span>
+        </article>
+        <article class="srow" data-cursor="soft">
+          <span class="srow__i mono">10</span>
+          <div class="srow__id"><h3>Hibernate / JPA</h3><span class="mono">Backend</span></div>
+          <div class="srow__meter"><span style="--lvl:79%"></span></div>
+          <span class="srow__lvl mono">Proficient</span>
+        </article>
+      </div>
+
+      <!-- 3D CUBE -->
+      <aside class="skills__cube" data-reveal="up" data-delay="0.2">
+        <div class="cube-stage" id="cubeStage" data-cursor="grab">
+          <div class="cube" id="cube">
+            <span class="cube__face cube__face--front  mono">Java</span>
+            <span class="cube__face cube__face--back   mono">Spring</span>
+            <span class="cube__face cube__face--right  mono">React</span>
+            <span class="cube__face cube__face--left   mono">Docker</span>
+            <span class="cube__face cube__face--top    mono">AWS</span>
+            <span class="cube__face cube__face--bottom mono">SQL</span>
+          </div>
+          <span class="cube-shadow" aria-hidden="true"></span>
+        </div>
+        <p class="cube-hint mono">drag to rotate</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WORK ==================== -->
+<section class="section" id="work">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-head__num mono" data-reveal="fade">03 / Featured work</span>
+      <h2 class="s-title" data-split="words">Selected <em>projects</em></h2>
+      <span class="s-rule" data-reveal="rule"></span>
+    </div>
+
+    <div class="work">
+
+      <article class="pcard pcard--wide tilt" data-cursor="view" data-reveal="up">
+        <span class="pcard__wash pcard__wash--crimson" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/01</span>
+            <span class="mono pcard__kind">Flagship &middot; Real-time AI</span>
+          </header>
+          <h3 class="pcard__title">AI-Powered Real-Time Meeting Summarizer</h3>
+          <p class="pcard__desc">A real-time multilingual meeting platform with live speech-to-text, on-the-fly translation and AI-generated summaries &mdash; built on Sherpa-ONNX streaming ASR, NLLB-200 translation and the Gemini API.</p>
+          <ul class="pcard__facts">
+            <li><b>Live</b><span class="mono">streaming ASR</span></li>
+            <li><b>Multi</b><span class="mono">language output</span></li>
+            <li><b>Auto</b><span class="mono">summaries + actions</span></li>
+          </ul>
+          <div class="pcard__tags">
+            <span class="tag">React.js</span><span class="tag">Sherpa-ONNX</span><span class="tag">NLLB-200</span><span class="tag">Gemini API</span><span class="tag">WebSockets</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="pcard tilt" data-cursor="view" data-reveal="up" data-delay="0.08">
+        <span class="pcard__wash pcard__wash--teal" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/02</span>
+            <span class="mono pcard__kind">Microservices</span>
+          </header>
+          <h3 class="pcard__title">AgriLink &mdash; Agricultural Supply Chain</h3>
+          <p class="pcard__desc">Connects farmers, buyers and customers through independent services for inventory, invoicing and trading, each deployable on its own.</p>
+          <div class="pcard__tags">
+            <span class="tag">React.js</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">Microservices</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="pcard tilt" data-cursor="view" data-reveal="up" data-delay="0.16">
+        <span class="pcard__wash pcard__wash--indigo" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/03</span>
+            <span class="mono pcard__kind">Privacy engineering</span>
+          </header>
+          <h3 class="pcard__title">Data Masking &amp; Privacy Protection</h3>
+          <p class="pcard__desc">Scans and redacts PII across 50+ document formats, reaching 95% detection accuracy with NER models and OCR.</p>
+          <div class="pcard__tags">
+            <span class="tag">Python</span><span class="tag">PyTesseract</span><span class="tag">spaCy</span><span class="tag">PIL</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="pcard tilt" data-cursor="view" data-reveal="up" data-delay="0.08">
+        <span class="pcard__wash pcard__wash--rose" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/04</span>
+            <span class="mono pcard__kind">Generative AI</span>
+          </header>
+          <h3 class="pcard__title">AI Chatbot for Intelligent Conversations</h3>
+          <p class="pcard__desc">Context-aware conversational agent with memory and retrieval, lifting intent-recognition accuracy to 90%.</p>
+          <div class="pcard__tags">
+            <span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Gradio</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="pcard tilt" data-cursor="view" data-reveal="up" data-delay="0.16">
+        <span class="pcard__wash pcard__wash--amber" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/05</span>
+            <span class="mono pcard__kind">Machine learning</span>
+          </header>
+          <h3 class="pcard__title">Diabetes Prediction Model</h3>
+          <p class="pcard__desc">Classification pipeline on the Pima Indians dataset with feature engineering, hitting 90% cross-validation accuracy.</p>
+          <div class="pcard__tags">
+            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Seaborn</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+      <article class="pcard tilt" data-cursor="view" data-reveal="up" data-delay="0.24">
+        <span class="pcard__wash pcard__wash--crimson" aria-hidden="true"></span>
+        <div class="pcard__in">
+          <header class="pcard__top">
+            <span class="mono pcard__idx">P/06</span>
+            <span class="mono pcard__kind">Predictive modelling</span>
+          </header>
+          <h3 class="pcard__title">Space Weather Forecasting Model</h3>
+          <p class="pcard__desc">Forecasts space-weather anomalies from solar and atmospheric telemetry with 92% accuracy.</p>
+          <div class="pcard__tags">
+            <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+          </div>
+        </div>
+        <span class="pcard__shine" aria-hidden="true"></span>
+      </article>
+
+    </div>
+
+    <div class="work__more" data-reveal="fade">
+      <a href="https://github.com/Praveen-SRKR" target="_blank" rel="noopener" class="link-sweep magnetic" data-cursor="link">
+        <span>View more on GitHub</span><i>&#8599;</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPROACH ==================== -->
+<section class="section section--tint" id="approach">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-head__num mono" data-reveal="fade">04 / Approach</span>
+      <h2 class="s-title" data-split="words">How I <em>build</em></h2>
+      <span class="s-rule" data-reveal="rule"></span>
+    </div>
+
+    <div class="approach" data-reveal="stagger">
+      <article class="acard tilt" data-cursor="soft">
+        <span class="acard__num mono">01</span>
+        <span class="acard__wash" aria-hidden="true"></span>
+        <h3>Backend that holds up</h3>
+        <p>Spring Boot services designed around clear domains &mdash; layered, tested, and documented REST contracts with JPA/Hibernate persistence that stays predictable under load.</p>
+        <div class="acard__tags"><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">REST</span></div>
+      </article>
+
+      <article class="acard tilt" data-cursor="soft">
+        <span class="acard__num mono">02</span>
+        <span class="acard__wash" aria-hidden="true"></span>
+        <h3>Interfaces people enjoy</h3>
+        <p>Component-driven React front-ends with real attention to state, accessibility and motion &mdash; so the interface explains itself instead of needing a manual.</p>
+        <div class="acard__tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+      </article>
+
+      <article class="acard tilt" data-cursor="soft">
+        <span class="acard__num mono">03</span>
+        <span class="acard__wash" aria-hidden="true"></span>
+        <h3>AI that earns its place</h3>
+        <p>Applied ML and LLM features shipped where they measurably help &mdash; speech, translation, extraction and summarisation wired into real product flows, not demos.</p>
+        <div class="acard__tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">ONNX</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section section--contact" id="contact">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-head__num mono" data-reveal="fade">05 / Get in touch</span>
+      <h2 class="s-title" data-split="words">Let's build <em>something</em></h2>
+      <span class="s-rule" data-reveal="rule"></span>
+    </div>
+
+    <div class="contact">
+      <div class="contact__card" data-reveal="up">
+        <span class="mono contact__req">POST /message &rarr; praveen</span>
+        <form id="contactForm" novalidate>
+          <div class="fgrid">
+            <label class="field">
+              <span class="mono field__lbl">Your name</span>
+              <input type="text" id="cName" name="name" placeholder="e.g. Anita Rao" required autocomplete="name">
+              <i class="field__bar" aria-hidden="true"></i>
+            </label>
+            <label class="field">
+              <span class="mono field__lbl">Your email</span>
+              <input type="email" id="cEmail" name="email" placeholder="you@company.com" required autocomplete="email">
+              <i class="field__bar" aria-hidden="true"></i>
+            </label>
+          </div>
+          <label class="field field--full">
+            <span class="mono field__lbl">Message</span>
+            <textarea id="cMsg" name="message" rows="5" placeholder="Tell me what you're building&hellip;" required></textarea>
+            <i class="field__bar" aria-hidden="true"></i>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block magnetic" data-cursor="link">
+            <span class="btn__label">Send message</span>
+            <span class="btn__icon">&rarr;</span>
+            <span class="btn__wash" aria-hidden="true"></span>
+          </button>
+          <p class="form-note mono" id="formNote" role="status"></p>
+        </form>
+      </div>
+
+      <aside class="contact__side" data-reveal="up" data-delay="0.12">
+        <a class="cline magnetic" href="mailto:bunnypraveen70@gmail.com" data-cursor="link">
+          <span class="mono cline__lbl">Email</span>
+          <b>bunnypraveen70@gmail.com</b>
+          <i>&#8599;</i>
+        </a>
+        <a class="cline magnetic" href="tel:+916281796886" data-cursor="link">
+          <span class="mono cline__lbl">Phone</span>
+          <b>+91 62817 96886</b>
+          <i>&#8599;</i>
+        </a>
+        <a class="cline magnetic" href="https://github.com/Praveen-SRKR" target="_blank" rel="noopener" data-cursor="link">
+          <span class="mono cline__lbl">GitHub</span>
+          <b>Praveen-SRKR</b>
+          <i>&#8599;</i>
+        </a>
+        <a class="cline magnetic" href="https://www.linkedin.com/in/praveen-kumar-dunna-8b3169321/" target="_blank" rel="noopener" data-cursor="link">
+          <span class="mono cline__lbl">LinkedIn</span>
+          <b>praveen-kumar-dunna</b>
+          <i>&#8599;</i>
+        </a>
+        <div class="contact__status">
+          <span class="status"><i></i> Open to full-time &amp; internship roles</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="foot">
+  <div class="foot__wash" aria-hidden="true"></div>
+  <div class="shell foot__in">
+    <h2 class="foot__big" data-split="chars"><span class="line">Praveen Kumar<em class="dot">.</em></span></h2>
+    <div class="foot__grid">
+      <div class="foot__col">
+        <span class="mono foot__lbl">Navigate</span>
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      </div>
+      <div class="foot__col">
+        <span class="mono foot__lbl">Elsewhere</span>
+        <a href="https://github.com/Praveen-SRKR" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/praveen-kumar-dunna-8b3169321/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/resume.pdf" download="Praveen-Kumar-Dunna-Resume.pdf">R&eacute;sum&eacute;</a>
+      </div>
+      <div class="foot__col foot__col--wide">
+        <span class="mono foot__lbl">Say hello</span>
+        <a class="foot__mail" href="mailto:bunnypraveen70@gmail.com">bunnypraveen70@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot__base mono">
+      <span>&copy; 2026 Praveen Kumar Dunna</span>
+      <span class="foot__sig">praveen@dev<b>:~$</b></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#home" class="to-top" id="toTop" aria-label="Back to top" data-cursor="link"><span>&#8593;</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
